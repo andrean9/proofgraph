@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofGraph — Adversarial Evidence Tribunal</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="logo">⬡ ProofGraph</div><p>Adversarial evidence tribunal. Every claim needs proof. <b>Unknown is not pass.</b></p><span id="mode" class="badge">deterministic engine</span></header>
+<main>
+<section class="card">
+  <h2>1 · Run an audit</h2>
+  <div class="row" id="scenarios"></div>
+  <label>Preset <select id="preset"></select></label><p class="hint" id="hint"></p>
+  <label>Claim<textarea id="claim" rows="3" placeholder="The entry is eligible and the repository is public."></textarea></label>
+  <label>Evidence — one item per line (URL, log, receipt)<textarea id="evidence" rows="5" placeholder="Eligibility check passed https://example.org/rules"></textarea></label>
+  <button id="run">Run tribunal →</button>
+</section>
+<section class="card" id="result" hidden>
+  <h2>2 · Verdict</h2>
+  <div id="verdict"></div><p id="llm" class="hint"></p>
+  <h3>Atomic claims</h3><div id="atomic"></div>
+  <h3>Agent briefs</h3><div id="briefs"></div>
+  <h3>Evidence graph</h3><svg id="graph" viewBox="0 0 720 340" role="img" aria-label="Evidence graph"></svg>
+  <h3>Trace timeline</h3><ol id="trace"></ol>
+  <p class="hint" id="hash"></p>
+</section>
+</main>
+<footer>Investigator → Verifier → Adversarial Auditor → Anti-Fabrication Circuit Breaker → Deterministic Policy Engine</footer>
+<script src="app.js"></script></body></html>

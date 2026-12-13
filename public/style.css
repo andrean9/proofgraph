@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1020;color:#e8ecf8}
+header{padding:28px 5vw 8px}header p{color:#9fb0d8}.logo{font-size:30px;font-weight:800;letter-spacing:.3px}
+.badge{background:#16224a;border:1px solid #2b3f7d;padding:3px 10px;border-radius:99px;font-size:12px;color:#9fd8ff}
+main{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;padding:18px 5vw}@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#111a33;border:1px solid #22315f;border-radius:16px;padding:20px}h2{margin-top:0}h3{color:#9fd8ff}
+label{display:block;margin:12px 0 4px;font-weight:600}textarea,select{width:100%;margin-top:6px;background:#0b1020;color:#e8ecf8;border:1px solid #2b3f7d;border-radius:10px;padding:10px;font:inherit}
+button{background:#2f7bff;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{background:#16224a;border:1px solid #2b3f7d;margin:0;padding:9px 12px}
+.hint{color:#8ea3cf;font-size:13px}.verdict{font-size:34px;font-weight:900;padding:14px;border-radius:12px;text-align:center}
+.PASS{background:#0d3b26;color:#4ade80}.FAIL{background:#451a1a;color:#f87171}.UNKNOWN,.CONTESTED{background:#453410;color:#fbbf24}
+.claim,.brief{border:1px solid #22315f;border-radius:10px;padding:10px;margin:8px 0}.tag{font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px;background:#16224a}
+.blocked{color:#f87171;font-weight:700}ol{color:#b9c7ea;font-size:13px}footer{padding:0 5vw 28px;color:#7286b3;font-size:13px}
+svg{width:100%;background:#0b1020;border:1px solid #22315f;border-radius:12px}text{fill:#dbe6ff;font-size:11px}
