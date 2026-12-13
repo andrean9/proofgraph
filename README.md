@@ -3,7 +3,7 @@
 **Every claim needs proof. Unknown is not pass.**
 
 ProofGraph is a multi-agent audit system for claims that must be verified, not vibed:
-bounty eligibility, crypto/financial claims, and SLA/contract compliance.
+supply-chain/dependency audits, DeFi/financial claims, SLA/contract compliance, and bounty eligibility.
 
 ## Why it is different
 - **Deterministic core, optional LLM.** The verdict never comes from a language model.
@@ -14,15 +14,20 @@ bounty eligibility, crypto/financial claims, and SLA/contract compliance.
   and penalized against the agent's credibility — a guardrail that executes, not a prompt that hopes.
 - **Unknown is not pass.** Missing evidence yields `UNKNOWN`, never a false green.
 
-## Architecture
+## Architecture (v2)
 ```
-Claim ─▶ Investigator ── atomic claims (CL-xx) + evidence registry (EV-xx, SHA-256, timestamp, source)
-              │
-              ├─▶ Verifier ─────────── support scoring, provenance
-              ├─▶ Adversarial Auditor ─ contradiction hunt (negation + number mismatch)
-              ├─▶ Circuit Breaker ───── ungrounded citations blocked + credibility penalty
-              └─▶ Policy Engine ─────── PASS / FAIL / UNKNOWN / CONTESTED (deterministic rules)
-Outputs: verdict, evidence graph, agent briefs, trace timeline, replayable audit hash
+Claim ─▶ Investigator ── atomic claims (CL-xx) + evidence registry (EV-xx, full SHA-256, provenance, trust tier)
+              │            └─ Injection Defense: instruction-like evidence quarantined as untrusted data
+              │            └─ Quote Verification Tier 2: exact_quote must exist verbatim in payload
+              ├─▶ Opening ───────────── Verifier vs Adversarial Auditor, grounded citations only
+              ├─▶ Cross-Examination ─── each side answers the other; concessions recorded
+              ├─▶ Circuit Breaker ───── Tier 1 invented EV ids + Tier 2 fabricated quotes blocked, −25 each
+              ├─▶ Completeness ──────── 0–100 score + concrete evidence recommendations
+              └─▶ Ruling (Policy) ───── PASS / FAIL / UNKNOWN / CONTESTED — conflict is never a majority vote
+Live evidence: GitHub repo verifier (public API) adds provenance-stamped evidence lines.
+Agent failure isolation: a crashed agent degrades the verdict to UNKNOWN, never PASS.
+Outputs: executive verdict card, evidence graph, tribunal rounds, replayable trace + audit hash,
+         exportable JSON / Markdown report.
 ```
 
 ## Run
@@ -34,10 +39,12 @@ GEMINI_API_KEY=... node server.js   # optional LLM summary layer
 Zero npm dependencies. Node 20+.
 
 ## Demo scenarios (one click in the UI)
-1. **Valid bounty entry** → PASS with grounded citations.
-2. **Manipulative crypto claim** → FAIL, and the promoter's invented `EV-99` citation is blocked live.
+1. **Supply-chain release** → PASS with grounded citations.
+2. **DeFi claim** → FAIL; invented `EV-99` citation and fabricated quote both blocked live (−50).
 3. **Grey-area SLA** → UNKNOWN: uptime proven, support response unproven.
+4. **Injection attempt** → hostile evidence quarantined, verdict UNKNOWN.
 
 ## API
 `POST /api/audit` `{claim, evidence, extraBrief}` → verdict, atomic claims, evidence,
-briefs, graph nodes/edges, trace, audit hash. `GET /api/meta` → presets + scenarios.
+rounds, completeness, graph, trace, audit/trace hash, Markdown report (`?format=md` downloads it).
+`POST /api/github` `{repo}` → live GitHub evidence lines. `GET /api/meta` → presets + scenarios.

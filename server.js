@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { audit } from './src/engine.js';
 import { PRESETS, SCENARIOS } from './src/presets.js';
+import { verifyGitHubRepo } from './src/github.js';
 
 const PORT = process.env.PORT || 4173;
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
@@ -25,6 +26,11 @@ async function geminiSummary(result) {
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   const json = (code, obj) => { res.writeHead(code, { 'content-type': 'application/json' }); res.end(JSON.stringify(obj)); };
+  if (url.pathname === '/api/github' && req.method === 'POST') {
+    let body=''; for await (const c of req) body+=c;
+    try { const { repo } = JSON.parse(body||'{}'); return json(200, await verifyGitHubRepo(String(repo||'').slice(0,200))); }
+    catch(e){ return json(400,{error:String(e.message||e)}); }
+  }
   if (url.pathname === '/api/meta') return json(200, { presets: PRESETS, scenarios: SCENARIOS, llm: !!process.env.GEMINI_API_KEY });
   if (url.pathname === '/api/audit' && req.method === 'POST') {
     let body = ''; for await (const c of req) body += c;
@@ -32,6 +38,7 @@ const server = createServer(async (req, res) => {
       const { claim, evidence = '', extraBrief = '' } = JSON.parse(body || '{}');
       if (!claim || String(claim).length < 8) return json(400, { error: 'claim required' });
       const result = audit({ claim: String(claim).slice(0, 2000), evidenceLines: String(evidence).split('\n'), extraBrief: String(extraBrief).slice(0, 500) });
+      if (url.searchParams.get('format') === 'md') { res.writeHead(200,{'content-type':'text/markdown','content-disposition':'attachment; filename="proofgraph-report.md"'}); return res.end(result.reportMarkdown); }
       result.llmSummary = await geminiSummary(result);
       if (result.llmSummary) result.mode = 'deterministic+gemini-summary';
       return json(200, result);

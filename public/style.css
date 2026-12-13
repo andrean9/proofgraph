@@ -11,3 +11,11 @@ button{background:#2f7bff;color:#fff;border:0;border-radius:10px;padding:12px 20
 .claim,.brief{border:1px solid #22315f;border-radius:10px;padding:10px;margin:8px 0}.tag{font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px;background:#16224a}
 .blocked{color:#f87171;font-weight:700}ol{color:#b9c7ea;font-size:13px}footer{padding:0 5vw 28px;color:#7286b3;font-size:13px}
 svg{width:100%;background:#0b1020;border:1px solid #22315f;border-radius:12px}text{fill:#dbe6ff;font-size:11px}
+input{width:100%;margin-top:6px;background:#0b1020;color:#e8ecf8;border:1px solid #2b3f7d;border-radius:10px;padding:10px;font:inherit}
+button.ghost{background:#16224a;border:1px solid #2b3f7d;margin-top:8px}
+.execgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.execgrid div{background:#0b1020;border:1px solid #22315f;border-radius:12px;padding:12px;text-align:center}
+.execgrid b{display:block;font-size:20px}.execgrid span{color:#8ea3cf;font-size:12px}
+.meter{height:12px;background:#0b1020;border:1px solid #2b3f7d;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#2f7bff,#4ade80)}
+h4{color:#9fd8ff;margin:16px 0 4px}ul{color:#b9c7ea;font-size:14px}

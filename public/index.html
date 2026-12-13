@@ -8,19 +8,23 @@
   <h2>1 · Run an audit</h2>
   <div class="row" id="scenarios"></div>
   <label>Preset <select id="preset"></select></label><p class="hint" id="hint"></p>
-  <label>Claim<textarea id="claim" rows="3" placeholder="The entry is eligible and the repository is public."></textarea></label>
-  <label>Evidence — one item per line (URL, log, receipt)<textarea id="evidence" rows="5" placeholder="Eligibility check passed https://example.org/rules"></textarea></label>
+  <label>Claim<textarea id="claim" rows="3" placeholder="The dependency is patched and the repository is public."></textarea></label>
+  <label>Evidence — one item per line (URL, log, receipt; exact_quote="…" is verified verbatim)<textarea id="evidence" rows="6" placeholder="Advisory confirms patched status https://example.org/advisory"></textarea></label>
+  <label>Live GitHub evidence — owner/repo<input id="repo" placeholder="andrean9/proofgraph"></label>
+  <div class="row"><button id="gh" class="ghost">Verify repo → add evidence</button><span class="hint" id="ghmsg"></span></div>
   <button id="run">Run tribunal →</button>
 </section>
 <section class="card" id="result" hidden>
-  <h2>2 · Verdict</h2>
-  <div id="verdict"></div><p id="llm" class="hint"></p>
+  <h2>2 · Executive verdict</h2>
+  <div id="exec"></div><p id="llm" class="hint"></p>
+  <div class="row"><button id="dljson" class="ghost">⬇ Export JSON</button><button id="dlmd" class="ghost">⬇ Export Markdown</button></div>
   <h3>Atomic claims</h3><div id="atomic"></div>
-  <h3>Agent briefs</h3><div id="briefs"></div>
+  <h3>Evidence completeness &amp; recommendations</h3><div id="comp"></div>
+  <h3>Tribunal — Opening → Cross-Examination → Ruling</h3><div id="rounds"></div>
   <h3>Evidence graph</h3><svg id="graph" viewBox="0 0 720 340" role="img" aria-label="Evidence graph"></svg>
-  <h3>Trace timeline</h3><ol id="trace"></ol>
+  <h3>Trace timeline (replayable)</h3><ol id="trace"></ol>
   <p class="hint" id="hash"></p>
 </section>
 </main>
-<footer>Investigator → Verifier → Adversarial Auditor → Anti-Fabrication Circuit Breaker → Deterministic Policy Engine</footer>
+<footer>Investigator → Opening → Cross-Examination → Injection Defense → Quote Verification → Circuit Breaker → Deterministic Ruling</footer>
 <script src="app.js"></script></body></html>
