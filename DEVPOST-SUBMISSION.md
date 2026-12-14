@@ -1,0 +1,32 @@
+# ProofGraph — Devpost submission draft (Open Agentic Web Challenge)
+
+**Project name:** ProofGraph
+**Tagline:** Every claim needs proof. Unknown is not pass.
+
+## Inspiration
+Agents on the open web make claims about each other — capabilities, compliance, eligibility — with nothing checking them. ProofGraph is the trust layer: an agentified site whose job is auditing claims other agents and sites make.
+
+## What it does
+ProofGraph runs an adversarial evidence tribunal in the browser. An investigator splits a claim into atomic claims and registers evidence with full SHA-256 provenance; a verifier and an adversarial auditor argue over two rounds, grounded only in registered evidence; a deterministic policy engine rules PASS / FAIL / UNKNOWN / CONTESTED. Invented citations and fabricated quotes are blocked programmatically by an anti-fabrication circuit breaker. Missing evidence yields UNKNOWN, never a false green.
+
+As an Open Agentic Web site it publishes `agent-manifest.json`, a 4-agent network definition (tribunal, investigator, verifier, adversarial auditor), `links.json` and MCP metadata with CORS `*`, so other agents can discover it and call its `audit_claim` website action. Contacting another site always asks the visitor first, and the visitor's key is never sent. Visitors bring their own router key (BYOK); the manual tribunal works with no key at all.
+
+## How we built it
+Zero-dependency Node engine (25 tests), static browser runtime, serverless audit/GitHub-evidence APIs, deterministic verdicts — no LLM decides the outcome. Validated with the agentic-web partner checker (`check_partner.mjs`): OK, callable from other sites.
+
+## Challenges
+Keeping verdicts deterministic while agents argue; blocking fabricated evidence citations in code, not prompts; consent-gated peer contact so auditing another site never leaks the visitor's key.
+
+## Accomplishments
+Anti-fabrication circuit breaker (invented EV ids and unverbatim quotes blocked live, −25 credibility each), injection quarantine, completeness scoring, replayable trace with audit hash, JSON/Markdown export.
+
+## What's next
+Peer-to-peer claim audits between agentified sites, signed verdict receipts, more live evidence connectors.
+
+## Built with
+JavaScript, Node.js, Vercel, Open Agentic Web runtime, BYOK router
+
+## Links
+- Repo: https://github.com/andrean9/proofgraph
+- Live site: https://express-alder-s15zv7l.tmp.now (redeploy of latest commit pending)
+- Video: proofgraph-open-agentic-web-demo.mp4 (90s, English captions)
