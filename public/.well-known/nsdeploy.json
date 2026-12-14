@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "proofgraph",
+        "proofgraph_tribunal"
+      ],
+      "front_man": "proofgraph_tribunal",
+      "network": "proofgraph",
+      "url": "proofgraph"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

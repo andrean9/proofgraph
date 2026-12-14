@@ -48,3 +48,12 @@ Zero npm dependencies. Node 20+.
 `POST /api/audit` `{claim, evidence, extraBrief}` → verdict, atomic claims, evidence,
 rounds, completeness, graph, trace, audit/trace hash, Markdown report (`?format=md` downloads it).
 `POST /api/github` `{repo}` → live GitHub evidence lines. `GET /api/meta` → presets + scenarios.
+
+## Open Agentic Web
+ProofGraph is an agentified site for the Open Agentic Web Challenge: a trust layer that audits claims other agents and sites make.
+- `public/agent-manifest.json` — discoverable agent manifest (front agent: `proofgraph_tribunal`)
+- `public/proofgraph.network.json` — network of 4 agents: tribunal, investigator, verifier, adversarial auditor
+- `public/links.json`, `public/agent-mcp.json`, `public/.well-known/` — peer discovery, CORS `*`
+- Website actions: `get_proofgraph_state`, `audit_claim`, `fetch_agent_manifest` (contacting another site always asks the visitor first; the visitor key is never sent)
+- BYOK: visitors bring their own router key; the manual tribunal works with no key at all
+- Validated with the agentic-web `check_partner.mjs` partner checker: OK, callable from other sites

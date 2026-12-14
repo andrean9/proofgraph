@@ -25,6 +25,13 @@
   <h3>Trace timeline (replayable)</h3><ol id="trace"></ol>
   <p class="hint" id="hash"></p>
 </section>
+<section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">Ask the ProofGraph tribunal</h2>
+  <p>An open agentic website: other agents can discover this tribunal from <code>agent-manifest.json</code> and call it. Audit a claim, or another agent site's manifest, against evidence.</p>
+  <p class="assistant-note">Bring your own key: your messages go to the LLM provider you choose in AI model settings, and your key is sent only to that router — never to ProofGraph or to any site it audits. Contacting another agent site always asks you first.</p>
+  <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the tribunal above directly, with no key.</p>
+  <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+</section>
 </main>
 <footer>Investigator → Opening → Cross-Examination → Injection Defense → Quote Verification → Circuit Breaker → Deterministic Ruling</footer>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script type="module" src="site.js"></script></body></html>

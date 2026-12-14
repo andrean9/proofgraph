@@ -1,1 +1,1 @@
-{"framework":null,"outputDirectory":"public","rewrites":[{"source":"/","destination":"/index.html"}]}
+{"framework":null,"outputDirectory":"public","rewrites":[{"source":"/","destination":"/index.html"}],"headers":[{"source":"/(agent-manifest.json|proofgraph.network.json|links.json|agent-mcp.json)","headers":[{"key":"Access-Control-Allow-Origin","value":"*"}]},{"source":"/.well-known/(.*)","headers":[{"key":"Access-Control-Allow-Origin","value":"*"}]}]}

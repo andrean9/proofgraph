@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "proofgraph"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
