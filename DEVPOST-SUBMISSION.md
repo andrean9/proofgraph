@@ -28,5 +28,5 @@ JavaScript, Node.js, Vercel, Open Agentic Web runtime, BYOK router
 
 ## Links
 - Repo: https://github.com/andrean9/proofgraph
-- Live site: https://express-alder-s15zv7l.tmp.now (redeploy of latest commit pending)
+- Live site: https://express-alder-s15zv7l-musang-king.vercel.app (manifest verified 200, CORS *)
 - Video: proofgraph-open-agentic-web-demo.mp4 (90s, English captions)
