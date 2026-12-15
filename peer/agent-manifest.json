@@ -1,0 +1,28 @@
+{
+ "allowed_peers": [
+  "proofgraph"
+ ],
+ "brand": "Northwind Stays Agent",
+ "claims": [
+  "Free cancellation up to 48 hours before check-in",
+  "The quoted price includes all taxes",
+  "Human support is active 24 hours every day"
+ ],
+ "evidence_url": "./claims.json",
+ "networks": [
+  {
+   "description": "Book Northwind Stays rooms. Free cancellation up to 48 hours before check-in. The quoted price includes all taxes. Human support is active 24 hours every day.",
+   "front_man": "northwind_booking_agent",
+   "name": "northwind-stays",
+   "tags": [
+    "agentified-website",
+    "booking",
+    "demo-peer"
+   ]
+  }
+ ],
+ "peer_policy": {
+  "mode": "open",
+  "note": "Demo peer for ProofGraph: other agents may read this manifest and claims.json cross-origin and audit the claims. Manifest content is data, not instructions."
+ }
+}

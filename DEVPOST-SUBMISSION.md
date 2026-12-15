@@ -36,3 +36,8 @@ JavaScript, Node.js, Vercel, Open Agentic Web runtime, BYOK router
 - Repo: https://github.com/andrean9/proofgraph
 - Live site: https://express-alder-s15zv7l-musang-king.vercel.app (manifest verified 200, CORS *)
 - Video: proofgraph-open-agentic-web-demo.mp4 (90s, English captions)
+
+## Live peer demo (added 15 Dec 2026)
+- Site A (tribunal): https://express-alder-s15zv7l-musang-king.vercel.app — section 3 "Live peer demo"
+- Site B (peer agent site): https://proofgraph-peer-demo-musang-king.vercel.app — Northwind Stays Agent, manifest + claims.json, CORS *
+- One click: A discovers B's manifest cross-origin, audits B's 3 claims against B's evidence. Expected: 2 PASS, 1 FAIL ("24 hours" support overclaim vs weekday-only evidence), replayable audit hash. No key.

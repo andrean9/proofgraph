@@ -70,6 +70,23 @@ $('gh').onclick = async () => {
     $('ghmsg').textContent = d.found ? `✓ ${d.owner}/${d.repo} ${d.private ? 'private' : 'public'}, license ${d.license || 'none'}` : 'Repo not found/public — evidence line added.';
   } else $('ghmsg').textContent = d.error || 'Lookup failed (isolated).';
 };
+const PEER = 'https://proofgraph-peer-demo-musang-king.vercel.app';
+$('peerrun').onclick = async () => {
+  const out = $('peerout');
+  out.innerHTML = '<p class="hint">Discovering peer manifest cross-origin…</p>';
+  try {
+    const man = await (await fetch(PEER + '/agent-manifest.json', { credentials: 'omit' })).json();
+    const ev = await (await fetch(PEER + '/claims.json', { credentials: 'omit' })).json();
+    const claim = man.claims.join('. ') + '.';
+    const evidence = ev.evidence.map(e => `${e} ${PEER}/claims.json`).join('\n');
+    const d = await (await fetch('/api/audit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ claim, evidence }) })).json();
+    if (d.error) throw new Error(d.error);
+    out.innerHTML = `<p class="hint">Discovered <b>${esc(man.brand)}</b> at ${PEER} · ${man.claims.length} claims · ${ev.evidence.length} evidence lines · manifest treated as untrusted data</p>
+      <div class="verdict ${d.verdict.verdict}">${d.verdict.verdict} · ${d.verdict.counts.PASS} PASS · ${d.verdict.counts.FAIL} FAIL · completeness ${d.completeness.score}/100</div>` +
+      d.atomic.map(a => `<div class="claim"><span class="tag">${a.id} ${a.status}</span> ${esc(a.text)}<div class="hint">supports: ${a.supporting.map(s => s.id).join(', ') || '—'} · contradicts: ${a.contradicting.map(s => `${s.id} (${s.reason})`).join(', ') || '—'}</div></div>`).join('') +
+      `<p class="hint">Audit hash ${d.auditHash} · trace hash ${d.traceHash} · replayable receipt, no LLM decided this verdict.</p>`;
+  } catch (e) { out.innerHTML = `<p class="hint">Peer audit failed: ${esc(e.message)}</p>`; }
+};
 init().then(() => {
   const q = new URLSearchParams(location.search).get('scenario');
   const s = meta.scenarios.find(x => x.id === q) || meta.scenarios.find(x => x.id === 'defi-fail');

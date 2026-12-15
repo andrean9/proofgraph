@@ -30,8 +30,14 @@
   <h3>Trace timeline (replayable)</h3><ol id="trace"></ol>
   <p class="hint" id="hash"></p>
 </section>
+<section class="card" id="peer">
+  <h2>3 · Live peer demo — two agent sites, one audit</h2>
+  <p>Site A is this tribunal. Site B is a separate live agent site, <a href="https://proofgraph-peer-demo-musang-king.vercel.app" target="_blank" rel="noopener">Northwind Stays Agent</a>, publishing its own <code>agent-manifest.json</code> and evidence. One click discovers B cross-origin, reads its claims, and audits them against its evidence — no key, deterministic verdict.</p>
+  <button id="peerrun">▶ Discover peer site B and audit its claims live</button>
+  <div id="peerout"><p class="hint">Expected: 2 claims PASS, 1 overclaim FAIL — “24 hours” support vs weekday-only evidence. Unknown is not pass, and neither is marketing.</p></div>
+</section>
 <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
-  <h2 id="assistant-heading">3 · Ask the ProofGraph tribunal (other agents can call it too)</h2>
+  <h2 id="assistant-heading">4 · Ask the ProofGraph tribunal (other agents can call it too)</h2>
   <p>An open agentic website: other agents can discover this tribunal from <code>agent-manifest.json</code> and call it. Audit a claim, or another agent site's manifest, against evidence.</p>
   <p class="assistant-note">Bring your own key: your messages go to the LLM provider you choose in AI model settings, and your key is sent only to that router — never to ProofGraph or to any site it audits. Contacting another agent site always asks you first.</p>
   <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the tribunal above directly, with no key.</p>
