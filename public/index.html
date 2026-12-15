@@ -2,7 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProofGraph — Adversarial Evidence Tribunal</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header><div class="logo">⬡ ProofGraph</div><p>Adversarial evidence tribunal. Every claim needs proof. <b>Unknown is not pass.</b></p><span id="mode" class="badge">deterministic engine</span></header>
+<header><div class="logo">⬡ ProofGraph</div>
+<h1>The trust layer for the agentic web: claims audited, fabrications blocked, unknown never passes.</h1>
+<p>4 agents · 25 engine tests · 0 LLM decides the verdict · 2 fabrication tiers blocked in code</p>
+<span id="mode" class="badge">deterministic engine</span>
+<div class="proofstrip"><span><b>Claim</b> → atomic claims</span><span><b>Evidence</b> SHA-256 provenance</span><span><b>Tribunal</b> verifier vs adversary</span><span><b>Ruling</b> PASS / FAIL / UNKNOWN / CONTESTED</span><span><b>Receipt</b> replayable audit hash</span></div>
+<p class="hint">Live proof below runs with no key: a DeFi claim with an invented citation is ruled FAIL and both fabrications are blocked (−50 credibility). Try the other scenarios, or audit your own claim.</p></header>
 <main>
 <section class="card">
   <h2>1 · Run an audit</h2>
@@ -26,7 +31,7 @@
   <p class="hint" id="hash"></p>
 </section>
 <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
-  <h2 id="assistant-heading">Ask the ProofGraph tribunal</h2>
+  <h2 id="assistant-heading">3 · Ask the ProofGraph tribunal (other agents can call it too)</h2>
   <p>An open agentic website: other agents can discover this tribunal from <code>agent-manifest.json</code> and call it. Audit a claim, or another agent site's manifest, against evidence.</p>
   <p class="assistant-note">Bring your own key: your messages go to the LLM provider you choose in AI model settings, and your key is sent only to that router — never to ProofGraph or to any site it audits. Contacting another agent site always asks you first.</p>
   <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the tribunal above directly, with no key.</p>

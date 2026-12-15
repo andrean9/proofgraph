@@ -72,6 +72,6 @@ $('gh').onclick = async () => {
 };
 init().then(() => {
   const q = new URLSearchParams(location.search).get('scenario');
-  const s = meta.scenarios.find(x => x.id === q);
+  const s = meta.scenarios.find(x => x.id === q) || meta.scenarios.find(x => x.id === 'defi-fail');
   if (s) { $('preset').value = s.preset; $('hint').textContent = meta.presets[s.preset].hint; $('claim').value = s.claim; $('evidence').value = s.evidence.join('\n'); extraBrief = s.extraBrief || ''; run(); }
 });

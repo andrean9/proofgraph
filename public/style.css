@@ -1,7 +1,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1020;color:#e8ecf8}
 header{padding:28px 5vw 8px}header p{color:#9fb0d8}.logo{font-size:30px;font-weight:800;letter-spacing:.3px}
 .badge{background:#16224a;border:1px solid #2b3f7d;padding:3px 10px;border-radius:99px;font-size:12px;color:#9fd8ff}
-main{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;padding:18px 5vw}@media(max-width:900px){main{grid-template-columns:1fr}}
+main{display:grid;grid-template-columns:1fr;gap:18px;padding:18px 5vw;max-width:1100px;margin:auto}header{max-width:1100px;margin:auto}header h1{font-size:34px;line-height:1.15;margin:14px 0 8px;max-width:900px}.proofstrip{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.proofstrip span{background:#16224a;border:1px solid #2b3f7d;border-radius:10px;padding:9px 12px;font-size:13px}.proofstrip b{color:#9fd8ff}
 .card{background:#111a33;border:1px solid #22315f;border-radius:16px;padding:20px}h2{margin-top:0}h3{color:#9fd8ff}
 label{display:block;margin:12px 0 4px;font-weight:600}textarea,select{width:100%;margin-top:6px;background:#0b1020;color:#e8ecf8;border:1px solid #2b3f7d;border-radius:10px;padding:10px;font:inherit}
 button{background:#2f7bff;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:700;cursor:pointer;margin-top:14px}

@@ -1,7 +1,7 @@
 # ProofGraph — Devpost submission draft (Open Agentic Web Challenge)
 
 **Project name:** ProofGraph
-**Tagline:** Every claim needs proof. Unknown is not pass.
+**Tagline:** The trust layer for the agentic web: 4 agents audit claims, fabrications blocked in code, unknown never passes.
 
 ## Inspiration
 Agents on the open web make claims about each other — capabilities, compliance, eligibility — with nothing checking them. ProofGraph is the trust layer: an agentified site whose job is auditing claims other agents and sites make.
@@ -25,6 +25,12 @@ Peer-to-peer claim audits between agentified sites, signed verdict receipts, mor
 
 ## Built with
 JavaScript, Node.js, Vercel, Open Agentic Web runtime, BYOK router
+
+## Proof a judge can check in 60 seconds (no key)
+1. Open the live site — a DeFi claim with an invented citation auto-runs: verdict FAIL, 2 fabrications blocked, −50 credibility.
+2. Click "Supply-chain release → PASS" and "Grey-area SLA → UNKNOWN": missing evidence never becomes a false green.
+3. Export JSON/Markdown: replayable trace + audit hash. Engine: 25 tests, zero dependencies, no LLM decides the verdict.
+4. Fetch `/agent-manifest.json` (CORS `*`): other agents can discover and call `audit_claim`; contacting another site asks the visitor first.
 
 ## Links
 - Repo: https://github.com/andrean9/proofgraph
