@@ -116,14 +116,39 @@ body > dialog button { margin-right: 8px; }
 }
 
 /* Hero 5 detik: klaim + CTA + contoh FAIL tanpa scroll */
-.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;margin-top:10px}
+/* Background berlapis (pixelcore planes + anti-slop purpose):
+   plane 0 grid jauh + glow terarah, plane 1 konstelasi bukti redup,
+   plane 2 rantai audit claim->evidence->tribunal, plane 3 node verdict menyala.
+   Dekorasi = graf audit itu sendiri, bukan ornamen generik. */
+body{overflow-x:hidden}
+header{position:relative;isolation:isolate}
+header::before{content:"";position:absolute;inset:-28px -50vw 0;z-index:-2;pointer-events:none;
+background:
+radial-gradient(720px 420px at 18% -6%,rgba(47,123,255,.28),transparent 65%),
+radial-gradient(560px 380px at 88% 30%,rgba(248,113,113,.13),transparent 65%),
+radial-gradient(900px 520px at 55% 115%,rgba(23,52,130,.35),transparent 70%),
+linear-gradient(rgba(94,162,255,.07) 1px,transparent 1px),
+linear-gradient(90deg,rgba(94,162,255,.07) 1px,transparent 1px),
+linear-gradient(180deg,#0d1531 0%,#0b1020 78%);
+background-size:auto,auto,auto,44px 44px,44px 44px,auto;
+-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;margin-top:10px;position:relative}
+.hero-graph{position:absolute;inset:-46px 0 -6px;width:100%;height:calc(100% + 52px);z-index:-1;pointer-events:none;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 94%,transparent),linear-gradient(180deg,#000 84%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 16%,#000 94%,transparent),linear-gradient(180deg,#000 84%,transparent);
+-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero-copy,.hero-verdict{position:relative;z-index:1}
+.hg-fail-node{animation:hg-pulse 2.6s ease-in-out infinite;transform-origin:1100px 425px}
+@keyframes hg-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.hg-fail-node{animation:none}}
 .hero-sub{font-size:18px;line-height:1.5;color:#c3d2f2;max-width:560px}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 16px}
-.cta{background:#2f7bff;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:12px;font-size:16px}
-.ghost-cta{background:#16224a;border:1px solid #2b3f7d;color:#dbe6ff}
-.hero-numbers{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px;color:#9fb0d8;font-size:14px}
+.cta{background:linear-gradient(180deg,#3d8bff,#2568e8);color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:12px;font-size:16px;box-shadow:0 8px 28px rgba(47,123,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.ghost-cta{background:rgba(22,34,74,.72);border:1px solid #2b3f7d;color:#dbe6ff;box-shadow:none;backdrop-filter:blur(6px)}
+.hero-numbers{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px;color:#9fb0d8;font-size:14px}
+.hero-numbers span{background:rgba(17,26,51,.66);border:1px solid rgba(94,162,255,.28);border-radius:10px;padding:7px 11px;backdrop-filter:blur(6px)}
 .hero-numbers b{color:#fff;font-size:20px}
-.hero-verdict{background:#111a33;border:1px solid #7d2b2b;border-radius:16px;padding:20px}
+.hero-verdict{background:linear-gradient(165deg,rgba(24,16,34,.88),rgba(13,20,42,.86) 55%);border:1px solid rgba(248,113,113,.55);border-radius:16px;padding:20px;backdrop-filter:blur(8px);box-shadow:0 18px 48px rgba(0,0,0,.5),0 0 42px rgba(248,113,113,.14),inset 0 1px 0 rgba(255,255,255,.08)}
 .hv-label{color:#f87171;font-size:12px;font-weight:800;letter-spacing:1.2px;margin:0}
 .hv-claim{font-size:26px;font-weight:800;color:#fff;margin:10px 0 4px}
 .hv-evidence{color:#c3d2f2;margin:0}
@@ -132,3 +157,5 @@ body > dialog button { margin-right: 8px; }
 .hv-note{color:#8ea3cf;font-size:13px;margin:10px 0 0}
 @media (max-width:760px){.hero{grid-template-columns:1fr;gap:18px}header h1{font-size:30px}.hv-fail{font-size:44px}}
 @media (max-width:760px){header{padding-top:18px}.logo{font-size:24px}header h1{font-size:27px;margin:8px 0 6px}.hero-sub{font-size:15px;margin:0}.hero-cta{margin:14px 0 10px}.cta{padding:12px 16px;font-size:15px}.hero-numbers{gap:12px;font-size:13px;margin:2px 0 10px}.hero-numbers b{font-size:17px}.hero-verdict{padding:16px}.hv-claim{font-size:22px}.hv-fail{font-size:40px;margin:8px 0 2px}}
+
+@media (max-width:760px){.hero-graph{opacity:.4}.hg-labels{display:none}}
