@@ -3,13 +3,27 @@
 <title>ProofGraph — Adversarial Evidence Tribunal</title><link rel="stylesheet" href="style.css"></head>
 <body>
 <header><div class="logo">⬡ ProofGraph</div>
-<h1>The trust layer for the agentic web: claims audited, fabrications blocked, unknown never passes.</h1>
-<p>4 agents · 25 engine tests · 0 LLM decides the verdict · 2 fabrication tiers blocked in code</p>
+<div class="hero">
+<div class="hero-copy">
+<h1>Agent claims, audited. Fabrications blocked. Unknown never passes.</h1>
+<p class="hero-sub">The trust layer for the agentic web — a deterministic tribunal that checks what agents claim against the evidence they can actually show.</p>
+<div class="hero-cta"><a class="cta" href="#run-audit">▶ Run a live audit — no key, no signup</a><a class="cta ghost-cta" href="#peer">See a peer overclaim FAIL ↓</a></div>
+<div class="hero-numbers"><span><b>4</b> agents</span><span><b>25</b> engine tests</span><span><b>0</b> LLM decides the verdict</span><span><b>2</b> fabrication tiers blocked in code</span></div>
 <span id="mode" class="badge">deterministic engine</span>
+</div>
+<aside class="hero-verdict" aria-label="Example verdict">
+<p class="hv-label">LIVE PEER DEMO · CROSS-ORIGIN AUDIT</p>
+<p class="hv-claim">“24-hour support”</p>
+<p class="hv-evidence">Evidence on file: support staffed weekdays only.</p>
+<p class="hv-fail">FAIL</p>
+<p class="hv-meta">2 claims PASS · 1 overclaim FAIL · completeness 87/100</p>
+<p class="hv-note">Marketing is not evidence. The ruling is code, not a model’s opinion.</p>
+</aside>
+</div>
 <div class="proofstrip"><span><b>Claim</b> → atomic claims</span><span><b>Evidence</b> SHA-256 provenance</span><span><b>Tribunal</b> verifier vs adversary</span><span><b>Ruling</b> PASS / FAIL / UNKNOWN / CONTESTED</span><span><b>Receipt</b> replayable audit hash</span></div>
 <p class="hint">Live proof below runs with no key: a DeFi claim with an invented citation is ruled FAIL and both fabrications are blocked (−50 credibility). Try the other scenarios, or audit your own claim.</p></header>
 <main>
-<section class="card">
+<section class="card" id="run-audit">
   <h2>1 · Run an audit</h2>
   <div class="row" id="scenarios"></div>
   <label>Preset <select id="preset"></select></label><p class="hint" id="hint"></p>

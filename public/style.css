@@ -114,3 +114,21 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+/* Hero 5 detik: klaim + CTA + contoh FAIL tanpa scroll */
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;margin-top:10px}
+.hero-sub{font-size:18px;line-height:1.5;color:#c3d2f2;max-width:560px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 16px}
+.cta{background:#2f7bff;color:#fff;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:12px;font-size:16px}
+.ghost-cta{background:#16224a;border:1px solid #2b3f7d;color:#dbe6ff}
+.hero-numbers{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 14px;color:#9fb0d8;font-size:14px}
+.hero-numbers b{color:#fff;font-size:20px}
+.hero-verdict{background:#111a33;border:1px solid #7d2b2b;border-radius:16px;padding:20px}
+.hv-label{color:#f87171;font-size:12px;font-weight:800;letter-spacing:1.2px;margin:0}
+.hv-claim{font-size:26px;font-weight:800;color:#fff;margin:10px 0 4px}
+.hv-evidence{color:#c3d2f2;margin:0}
+.hv-fail{font-size:54px;font-weight:900;color:#f87171;margin:12px 0 4px;line-height:1}
+.hv-meta{color:#dbe6ff;font-weight:700;margin:0}
+.hv-note{color:#8ea3cf;font-size:13px;margin:10px 0 0}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:18px}header h1{font-size:30px}.hv-fail{font-size:44px}}
+@media (max-width:760px){header{padding-top:18px}.logo{font-size:24px}header h1{font-size:27px;margin:8px 0 6px}.hero-sub{font-size:15px;margin:0}.hero-cta{margin:14px 0 10px}.cta{padding:12px 16px;font-size:15px}.hero-numbers{gap:12px;font-size:13px;margin:2px 0 10px}.hero-numbers b{font-size:17px}.hero-verdict{padding:16px}.hv-claim{font-size:22px}.hv-fail{font-size:40px;margin:8px 0 2px}}
