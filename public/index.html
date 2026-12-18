@@ -4,56 +4,11 @@
 <body>
 <header><div class="logo">⬡ ProofGraph</div>
 <div class="hero">
-<svg class="hero-graph" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-<defs>
-<radialGradient id="hg-glow-blue" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2f7bff" stop-opacity=".55"/><stop offset="100%" stop-color="#2f7bff" stop-opacity="0"/></radialGradient>
-<radialGradient id="hg-glow-red" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f87171" stop-opacity=".5"/><stop offset="100%" stop-color="#f87171" stop-opacity="0"/></radialGradient>
-<radialGradient id="hg-glow-green" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#4ade80" stop-opacity=".45"/><stop offset="100%" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
-<linearGradient id="hg-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2f7bff" stop-opacity=".05"/><stop offset="55%" stop-color="#5ea2ff" stop-opacity=".5"/><stop offset="100%" stop-color="#9fd8ff" stop-opacity=".85"/></linearGradient>
-<linearGradient id="hg-edge-fail" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5ea2ff" stop-opacity=".35"/><stop offset="100%" stop-color="#f87171" stop-opacity=".9"/></linearGradient>
-</defs>
-<!-- plane 1 (far): faint evidence constellation -->
-<g stroke="#33509e" stroke-opacity=".35" stroke-width="1">
-<path d="M60 470 L210 390 L360 440 L520 360" fill="none"/><path d="M120 90 L300 150 L470 80 L640 140" fill="none"/>
-<path d="M210 390 L300 150 M520 360 L640 140 M60 470 L120 90" fill="none"/>
-</g>
-<g fill="#7fa8e8" fill-opacity=".5">
-<circle cx="60" cy="470" r="3"/><circle cx="210" cy="390" r="3.5"/><circle cx="360" cy="440" r="3"/><circle cx="520" cy="360" r="3.5"/>
-<circle cx="120" cy="90" r="3"/><circle cx="300" cy="150" r="3"/><circle cx="470" cy="80" r="3.5"/><circle cx="640" cy="140" r="3"/>
-</g>
-<!-- plane 2 (mid): claim -> evidence -> tribunal audit chain, clustered right -->
-<g fill="none" stroke-width="1.6">
-<path d="M700 120 L830 190 L950 130 L1080 210" stroke="url(#hg-edge)"/>
-<path d="M700 120 L800 300 L950 130" stroke="url(#hg-edge)" stroke-opacity=".7"/>
-<path d="M800 300 L640 400 L1080 210" stroke="url(#hg-edge)" stroke-opacity=".8"/>
-<path d="M950 130 L640 400" stroke="url(#hg-edge)" stroke-opacity=".45"/>
-<path d="M640 400 L1100 425" stroke="url(#hg-edge-fail)" stroke-width="2"/>
-<path d="M830 190 L640 400" stroke="url(#hg-edge)" stroke-opacity=".5"/>
-<path d="M700 120 L640 140" stroke="url(#hg-edge)" stroke-opacity=".6"/>
-</g>
-<!-- plane 3 (near): lit verdict nodes, light computed as radial falloff -->
-<circle cx="700" cy="120" r="46" fill="url(#hg-glow-blue)"/>
-<circle cx="950" cy="130" r="58" fill="url(#hg-glow-blue)"/>
-<circle cx="800" cy="300" r="40" fill="url(#hg-glow-green)"/>
-<circle cx="640" cy="400" r="52" fill="url(#hg-glow-blue)"/>
-<circle cx="1100" cy="425" r="64" fill="url(#hg-glow-red)"/>
-<g>
-<circle cx="700" cy="120" r="7" fill="#0b1020" stroke="#9fd8ff" stroke-width="2.5"/>
-<circle cx="830" cy="190" r="5.5" fill="#0b1020" stroke="#5ea2ff" stroke-width="2"/>
-<circle cx="950" cy="130" r="9" fill="#0b1020" stroke="#9fd8ff" stroke-width="3"/>
-<circle cx="1080" cy="210" r="6" fill="#0b1020" stroke="#5ea2ff" stroke-width="2"/>
-<circle cx="800" cy="300" r="7" fill="#0b1020" stroke="#4ade80" stroke-width="2.5"/>
-<circle cx="640" cy="400" r="8" fill="#0b1020" stroke="#9fd8ff" stroke-width="3"/>
-<circle class="hg-fail-node" cx="1100" cy="425" r="10" fill="#2a0f14" stroke="#f87171" stroke-width="3"/>
-</g>
-<g class="hg-labels" fill="#b9d4ff" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">
-<text x="672" y="98">CLAIM</text><text x="906" y="104">EVIDENCE</text>
-<text x="760" y="336">PASS</text><text x="598" y="438">TRIBUNAL</text>
-</g>
-<text class="hg-labels" x="1066" y="466" fill="#f87171" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="900" letter-spacing="2">FAIL</text>
-</svg>
+<canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+<p class="hero-chain" aria-hidden="true">CLAIM <span>→</span> EVIDENCE <span>→</span> TRIBUNAL <span>→</span> <b>FAIL</b></p>
 <div class="hero-copy">
-<h1>Agent claims, audited. Fabrications blocked. Unknown never passes.</h1>
+<p class="hero-eyebrow">PROOFGRAPH // EVIDENCE TRIBUNAL · DETERMINISTIC · NO KEY</p>
+<h1>Agent claims, audited. <span class="hl-blue">Fabrications blocked.</span> Unknown never passes.</h1>
 <p class="hero-sub">The trust layer for the agentic web — a deterministic tribunal that checks what agents claim against the evidence they can actually show.</p>
 <div class="hero-cta"><a class="cta" href="#run-audit">▶ Run a live audit — no key, no signup</a><a class="cta ghost-cta" href="#peer">See a peer overclaim FAIL ↓</a></div>
 <div class="hero-numbers"><span><b>4</b> agents</span><span><b>25</b> engine tests</span><span><b>0</b> LLM decides the verdict</span><span><b>2</b> fabrication tiers blocked in code</span></div>
@@ -107,4 +62,4 @@
 </section>
 </main>
 <footer>Investigator → Opening → Cross-Examination → Injection Defense → Quote Verification → Circuit Breaker → Deterministic Ruling</footer>
-<script src="app.js"></script><script type="module" src="site.js"></script></body></html>
+<script src="hero-canvas.js"></script><script src="app.js"></script><script type="module" src="site.js"></script></body></html>

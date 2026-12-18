@@ -159,3 +159,33 @@ mask-image:linear-gradient(90deg,transparent,#000 16%,#000 94%,transparent),line
 @media (max-width:760px){header{padding-top:18px}.logo{font-size:24px}header h1{font-size:27px;margin:8px 0 6px}.hero-sub{font-size:15px;margin:0}.hero-cta{margin:14px 0 10px}.cta{padding:12px 16px;font-size:15px}.hero-numbers{gap:12px;font-size:13px;margin:2px 0 10px}.hero-numbers b{font-size:17px}.hero-verdict{padding:16px}.hv-claim{font-size:22px}.hv-fail{font-size:40px;margin:8px 0 2px}}
 
 @media (max-width:760px){.hero-graph{opacity:.4}.hg-labels{display:none}}
+
+/* Revisi referensi Google (18 Des 2026): hero focal ala Awwwards +
+   constellation canvas hidup. Satu focal point (headline skala viewport),
+   palet ketat navy/biru/merah FAIL, micro-detail monospace, background
+   berdepth: node drifting berlapis, rapat di kanan, jarang di belakang teks,
+   fade radial menjaga headline terbaca. */
+.hero-canvas{position:absolute;inset:-84px -6vw -20px;width:calc(100% + 12vw);height:calc(100% + 104px);z-index:-1;pointer-events:none;
+-webkit-mask-image:radial-gradient(ellipse 95% 92% at 74% 38%,#000 32%,rgba(0,0,0,.5) 64%,rgba(0,0,0,.16) 100%);
+mask-image:radial-gradient(ellipse 95% 92% at 74% 38%,#000 32%,rgba(0,0,0,.5) 64%,rgba(0,0,0,.16) 100%)}
+.hero-eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.22em;color:#5ea2ff;margin:0 0 14px}
+.hero-chain{position:absolute;top:-58px;right:0;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.18em;color:#7fa8e8;z-index:1}
+.hero-chain span{color:#33509e}.hero-chain b{color:#f87171}
+header h1{font-size:clamp(40px,4.8vw,58px);line-height:1.02;letter-spacing:-.025em;font-weight:850;max-width:640px;margin:0 0 16px}
+.hl-blue{color:#5ea2ff}
+.hero-numbers{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;letter-spacing:.02em}
+.hero-numbers b{font-family:Inter,system-ui,sans-serif}
+.hv-label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.18em;font-size:11px}
+.badge{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em}
+@media (max-width:760px){
+.hero-chain{display:none}
+.hero-canvas{inset:-64px -8vw -12px;width:calc(100% + 16vw);height:calc(100% + 76px);opacity:.75}
+.hero-eyebrow{font-size:8.5px;letter-spacing:.12em;margin-bottom:10px}
+header h1{font-size:33px;line-height:1.05;margin-bottom:10px}
+.hero{gap:14px}.hero-sub{font-size:14.5px;line-height:1.45}
+.hero-cta{margin:14px 0 10px;gap:8px}.cta{padding:11px 14px;font-size:14.5px}
+.hero-numbers{gap:7px;margin:2px 0 8px}.hero-numbers span{padding:5px 9px}
+.hero-copy .badge{display:none}
+.hero-verdict{padding:14px 16px}.hv-claim{font-size:20px;margin:6px 0 2px}
+.hv-fail{font-size:36px;margin:6px 0 2px}.hv-note{display:none}
+}
