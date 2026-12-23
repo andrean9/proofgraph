@@ -1,0 +1,67 @@
+name: Running Proof
+
+# Public, dated proof that the tribunal keeps working:
+# - every push/PR: engine tests + proof-log chain verification +
+#   official Open Agentic Web Stage 1 conformance check (scripted model)
+#   against a locally served copy of this site
+# - daily: run the tribunal on the scenarios + live peer site, append the
+#   hash-chained batch to public/proof-log.json and commit it
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: '17 3 * * *' # daily 03:17 UTC
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Engine tests
+        run: node --test
+      - name: Verify running-proof hash chain
+        run: node scripts/running-proof.mjs --verify
+      - name: Check out official conformance script (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 0cd82ff6903be79df42efb6abe1b42741f71594b
+          path: .conformance-spec
+      - name: Stage 1 conformance (scripted model, local site)
+        run: |
+          PORT=8899 node server.js &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8899/agent-manifest.json >/dev/null && break; sleep 1; done
+          node .conformance-spec/conformance/check_site.mjs http://127.0.0.1:8899/ --local-site --scripted-only
+
+  daily-proof:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run today's tribunal batch (scenarios + live peer)
+        run: node scripts/running-proof.mjs
+      - name: Verify chain before committing
+        run: node scripts/running-proof.mjs --verify
+      - name: Commit dated proof batch
+        run: |
+          if git diff --quiet -- public/proof-log.json; then
+            echo "No new batch today; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/proof-log.json
+          git commit -m "Running proof: dated tribunal batch $(date -u +%F)"
+          git push
