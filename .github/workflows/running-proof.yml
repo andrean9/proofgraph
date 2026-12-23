@@ -4,7 +4,7 @@ name: Running Proof
 # - every push/PR: engine tests + proof-log chain verification +
 #   official Open Agentic Web Stage 1 conformance check (scripted model)
 #   against a locally served copy of this site
-# - daily: run the tribunal on the scenarios + live peer site, append the
+# - daily: 1 rotating preset canary + 4 external peer-live targets, append the
 #   hash-chained batch to public/proof-log.json and commit it
 on:
   push:
@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run today's tribunal batch (scenarios + live peer)
+      - name: Run today's tribunal batch (1 canary + 4 external peer-live)
         run: node scripts/running-proof.mjs
       - name: Verify chain before committing
         run: node scripts/running-proof.mjs --verify

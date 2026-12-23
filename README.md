@@ -63,9 +63,12 @@ ProofGraph is an agentified site for the Open Agentic Web Challenge: a trust lay
 [![Running Proof](https://github.com/andrean9/proofgraph/actions/workflows/running-proof.yml/badge.svg)](https://github.com/andrean9/proofgraph/actions/workflows/running-proof.yml)
 
 Proof that accumulates, not a one-time claim: [proofgraph.tech/proof](https://proofgraph.tech/proof)
-shows a dated, hash-chained log of tribunal audits. Every day, GitHub Actions runs the four
-built-in scenarios plus a live cross-origin audit of the Northwind Stays peer site and appends
-the batch to `public/proof-log.json` — FAIL and UNKNOWN entries kept on purpose. Each entry
+shows a dated, hash-chained log of tribunal audits. Every day, GitHub Actions appends a batch of
+five: one rotating preset canary plus four external peer-live targets not controlled by ProofGraph
+(public GitHub repos, npm/PyPI/crates.io artifacts; fixed claims vs live responses) — FAIL and
+UNKNOWN entries kept on purpose, with `reason` separating expected-unknown canaries from
+transient fetch failures and parser-schema FAILs. The page splits Preset Canary vs External
+Peer-Live metrics; the legacy first batch stays unedited (append-only). Each entry
 hashes the previous one, so editing history breaks verification
 (`node scripts/running-proof.mjs --verify`). The same workflow runs the engine tests and the
 official Stage 1 conformance check (scripted model, pinned spec commit) on every push.

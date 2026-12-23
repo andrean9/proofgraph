@@ -106,6 +106,121 @@
    "note": "Peer manifest + claims fetched live; manifest treated as untrusted data.",
    "prevHash": "b36a0a0bf03f67006a768a5ed8684d98108c1f3b2c87e09d897f2248b74b1924",
    "hash": "54cd31b8ebee54975fe1cf92e63f8e82f2b3aada4448a878c8bf74364ceba079"
+  },
+  {
+   "seq": 6,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T11:45:54.191Z",
+   "kind": "preset-canary",
+   "title": "Grey-area SLA → UNKNOWN",
+   "expected": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNKNOWN": 1,
+    "CONTESTED": 0
+   },
+   "completeness": 44,
+   "auditHash": "48bb18487f682482",
+   "source": "src/presets.js scenario grey-sla",
+   "note": "Rotating preset canary (1 of 5). Verdict matches expected.",
+   "reason": "expected-unknown: support-response evidence absent by design; evidence gap, not a parser failure",
+   "batch": "2026-12-23-external-v2",
+   "prevHash": "54cd31b8ebee54975fe1cf92e63f8e82f2b3aada4448a878c8bf74364ceba079",
+   "hash": "22cc295dd524bf4f07f2aee3a48f6cbdf7835f6d9aedbe5a4fc52549308d02c9"
+  },
+  {
+   "seq": 7,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T11:45:54.191Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: react/react (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "CONTESTED",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 1
+   },
+   "completeness": 100,
+   "auditHash": "5e08fa0d63c0e006",
+   "source": "https://github.com/react/react",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response verdict CONTESTED against fixed claim; kept as recorded",
+   "batch": "2026-12-23-external-v2",
+   "prevHash": "22cc295dd524bf4f07f2aee3a48f6cbdf7835f6d9aedbe5a4fc52549308d02c9",
+   "hash": "f6ddfbc6ceb667e300b33b93b634d1b78cf4504943217737c882e904970684e4"
+  },
+  {
+   "seq": 8,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T11:45:54.191Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: express (npm) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "164e52a2c925af90",
+   "source": "https://www.npmjs.com/package/express",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-23-external-v2",
+   "prevHash": "f6ddfbc6ceb667e300b33b93b634d1b78cf4504943217737c882e904970684e4",
+   "hash": "a7a2bf2cfaa187a9b30f8fc4784cbca09c87aec0e64efdb42f0538c0ffa037a5"
+  },
+  {
+   "seq": 9,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T11:45:54.191Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: denoland/deno (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "CONTESTED",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 1
+   },
+   "completeness": 100,
+   "auditHash": "072b0df2ca8ed83b",
+   "source": "https://github.com/denoland/deno",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response verdict CONTESTED against fixed claim; kept as recorded",
+   "batch": "2026-12-23-external-v2",
+   "prevHash": "a7a2bf2cfaa187a9b30f8fc4784cbca09c87aec0e64efdb42f0538c0ffa037a5",
+   "hash": "975f4d0c87ceff5c87dfe7ceedcef1b38900b327df2d7d6613c7aabba5bab728"
+  },
+  {
+   "seq": 10,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T11:45:54.191Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: requests (pypi) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 87,
+   "auditHash": "4f5e5dee2375337f",
+   "source": "https://pypi.org/project/requests/",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-23-external-v2",
+   "prevHash": "975f4d0c87ceff5c87dfe7ceedcef1b38900b327df2d7d6613c7aabba5bab728",
+   "hash": "ec15d625e863d2a36e771dbfb13d2aa85fba68919bb306baa24715aad1063b79"
   }
  ]
 }
