@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "description": "ProofGraph Running Proof: dated tribunal audits, hash-chained. FAIL and UNKNOWN entries are kept on purpose.",
+ "entries": [
+  {
+   "seq": 1,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T10:19:59.338Z",
+   "kind": "scenario",
+   "title": "Supply-chain release → PASS",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 91,
+   "auditHash": "f987db97e414174b",
+   "source": "src/presets.js scenario supply-chain",
+   "note": "Verdict matches expected.",
+   "prevHash": "proofgraph-running-proof-genesis-v1",
+   "hash": "aca43a17700eb1fd26eeb9019ee717b3612f1d489891e6777c97a29125aa2750"
+  },
+  {
+   "seq": 2,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T10:19:59.338Z",
+   "kind": "scenario",
+   "title": "DeFi claim → FAIL (fake citation)",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "counts": {
+    "PASS": 0,
+    "FAIL": 2,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 75,
+   "auditHash": "f8f067b9b4fd74a1",
+   "source": "src/presets.js scenario defi-fail",
+   "note": "Verdict matches expected.",
+   "prevHash": "aca43a17700eb1fd26eeb9019ee717b3612f1d489891e6777c97a29125aa2750",
+   "hash": "dbd8e067f888d787439cdb9196eb83ea756adc461aeaf6994ea011aa9de07299"
+  },
+  {
+   "seq": 3,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T10:19:59.338Z",
+   "kind": "scenario",
+   "title": "Grey-area SLA → UNKNOWN",
+   "expected": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNKNOWN": 1,
+    "CONTESTED": 0
+   },
+   "completeness": 44,
+   "auditHash": "48bb18487f682482",
+   "source": "src/presets.js scenario grey-sla",
+   "note": "Verdict matches expected.",
+   "prevHash": "dbd8e067f888d787439cdb9196eb83ea756adc461aeaf6994ea011aa9de07299",
+   "hash": "e94aa93277ac681eff6a872cee91b9be685e2d0a45ccf7467d51c20516ca5f59"
+  },
+  {
+   "seq": 4,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T10:19:59.338Z",
+   "kind": "scenario",
+   "title": "Injection attempt → quarantined",
+   "expected": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNKNOWN": 1,
+    "CONTESTED": 0
+   },
+   "completeness": 44,
+   "auditHash": "fe7a9e2e4a65148e",
+   "source": "src/presets.js scenario injection",
+   "note": "Verdict matches expected.",
+   "prevHash": "e94aa93277ac681eff6a872cee91b9be685e2d0a45ccf7467d51c20516ca5f59",
+   "hash": "b36a0a0bf03f67006a768a5ed8684d98108c1f3b2c87e09d897f2248b74b1924"
+  },
+  {
+   "seq": 5,
+   "date": "2026-12-23",
+   "recordedAt": "2026-12-23T10:19:59.338Z",
+   "kind": "peer-live",
+   "title": "Northwind Stays peer claims (live cross-origin)",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 1,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 87,
+   "auditHash": "7ff06dfc8e9e2047",
+   "source": "https://proofgraph-peer-demo-musang-king.vercel.app",
+   "note": "Peer manifest + claims fetched live; manifest treated as untrusted data.",
+   "prevHash": "b36a0a0bf03f67006a768a5ed8684d98108c1f3b2c87e09d897f2248b74b1924",
+   "hash": "54cd31b8ebee54975fe1cf92e63f8e82f2b3aada4448a878c8bf74364ceba079"
+  }
+ ]
+}

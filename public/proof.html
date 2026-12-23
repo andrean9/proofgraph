@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofGraph — Running Proof</title><link rel="stylesheet" href="style.css"><style>a{color:#9fd8ff}</style></head>
+<body>
+<header><div class="logo">⬡ ProofGraph</div>
+<h1>Running proof, not a claim.</h1>
+<p>Every day, CI runs the tribunal on the four built-in scenarios and audits the live
+<a href="https://proofgraph-peer-demo-musang-king.vercel.app" target="_blank" rel="noopener">Northwind Stays peer site</a>
+cross-origin, then appends the dated results below. <b>FAIL and UNKNOWN entries are kept on purpose</b> —
+a log that only shows wins is marketing. Each entry is hash-chained to the previous one;
+this page recomputes the chain in your browser, and the raw log is
+<a href="proof-log.json">proof-log.json</a> in the
+<a href="https://github.com/andrean9/proofgraph" target="_blank" rel="noopener">public repo</a>,
+where <a href="https://github.com/andrean9/proofgraph/actions" target="_blank" rel="noopener">GitHub Actions</a>
+runs the engine tests and the official Stage 1 conformance check on every push and daily.</p>
+<p><a class="cta" href="/">← Run a live audit yourself</a></p>
+<div class="execgrid" id="stats"><div><b>…</b><span>loading log</span></div></div>
+<p class="hint" id="chain">Verifying hash chain…</p>
+</header>
+<main><section class="card"><h2>Dated audit log (newest first)</h2><div id="entries"><p class="hint">Loading…</p></div></section></main>
+<footer>Investigator → Opening → Cross-Examination → Injection Defense → Quote Verification → Circuit Breaker → Deterministic Ruling · Unknown is not pass.</footer>
+<script>
+const GENESIS = 'proofgraph-running-proof-genesis-v1';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const canonical = e => JSON.stringify({seq:e.seq,date:e.date,recordedAt:e.recordedAt,kind:e.kind,title:e.title,expected:e.expected,verdict:e.verdict,counts:e.counts,completeness:e.completeness,auditHash:e.auditHash,source:e.source,note:e.note,prevHash:e.prevHash});
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+(async () => {
+  try {
+    const log = await (await fetch('proof-log.json', {cache:'no-store'})).json();
+    const entries = log.entries || [];
+    let prev = GENESIS, ok = true;
+    for (const e of entries) {
+      if (e.prevHash !== prev || await sha256(e.prevHash + '\n' + canonical(e)) !== e.hash) { ok = false; break; }
+      prev = e.hash;
+    }
+    const fails = entries.filter(e => e.verdict === 'FAIL').length;
+    const days = new Set(entries.map(e => e.date)).size;
+    document.getElementById('stats').innerHTML =
+      `<div><b>${entries.length}</b><span>dated audits</span></div>` +
+      `<div><b>${fails}</b><span>FAILs caught (kept, not hidden)</span></div>` +
+      `<div><b>${days}</b><span>days running</span></div>` +
+      `<div><b>${entries.length ? esc(entries[entries.length-1].date) : '—'}</b><span>latest batch (UTC)</span></div>`;
+    document.getElementById('chain').textContent = ok
+      ? `Hash chain verified in your browser: ${entries.length} entries, each linked to the previous. Edit one entry and verification breaks.`
+      : 'WARNING: hash chain does NOT verify — this log has been altered or corrupted.';
+    document.getElementById('entries').innerHTML = [...entries].reverse().map(e =>
+      `<div class="claim"><span class="tag">${esc(e.date)} · #${e.seq}</span> <span class="tag ${esc(e.verdict)}">${esc(e.verdict)}</span>
+       <b>${esc(e.title)}</b><div class="hint">expected ${esc(e.expected)} · atomic ${e.counts.PASS} PASS / ${e.counts.FAIL} FAIL / ${e.counts.UNKNOWN} UNKNOWN / ${e.counts.CONTESTED} CONTESTED · completeness ${e.completeness}/100 · source ${esc(e.source)}</div>
+       <div class="hint">${esc(e.note)} audit hash ${esc(e.auditHash || '—')} · entry hash ${esc(e.hash.slice(0,16))}… ← prev ${esc(String(e.prevHash).slice(0,16))}…</div></div>`).join('')
+      || '<p class="hint">No entries yet.</p>';
+  } catch (err) {
+    document.getElementById('entries').innerHTML = `<p class="hint">Could not load proof-log.json: ${esc(err.message)}</p>`;
+    document.getElementById('chain').textContent = '';
+  }
+})();
+</script>
+</body></html>

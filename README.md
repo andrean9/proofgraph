@@ -57,3 +57,15 @@ ProofGraph is an agentified site for the Open Agentic Web Challenge: a trust lay
 - Website actions: `get_proofgraph_state`, `audit_claim`, `fetch_agent_manifest` (contacting another site always asks the visitor first; the visitor key is never sent)
 - BYOK: visitors bring their own router key; the manual tribunal works with no key at all
 - Validated with the agentic-web `check_partner.mjs` partner checker: OK, callable from other sites
+
+## Running Proof
+
+[![Running Proof](https://github.com/andrean9/proofgraph/actions/workflows/running-proof.yml/badge.svg)](https://github.com/andrean9/proofgraph/actions/workflows/running-proof.yml)
+
+Proof that accumulates, not a one-time claim: [proofgraph.tech/proof](https://proofgraph.tech/proof)
+shows a dated, hash-chained log of tribunal audits. Every day, GitHub Actions runs the four
+built-in scenarios plus a live cross-origin audit of the Northwind Stays peer site and appends
+the batch to `public/proof-log.json` — FAIL and UNKNOWN entries kept on purpose. Each entry
+hashes the previous one, so editing history breaks verification
+(`node scripts/running-proof.mjs --verify`). The same workflow runs the engine tests and the
+official Stage 1 conformance check (scripted model, pinned spec commit) on every push.

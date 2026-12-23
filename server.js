@@ -1,13 +1,14 @@
 // ProofGraph server — Node built-ins only. Optional Gemini enrichment via GEMINI_API_KEY.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { extname, join, normalize, sep } from 'node:path';
 import { audit } from './src/engine.js';
 import { PRESETS, SCENARIOS } from './src/presets.js';
 import { verifyGitHubRepo } from './src/github.js';
 
 const PORT = process.env.PORT || 4173;
-const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
+const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain', '.md': 'text/markdown' };
+const CORS_FILES = new Set(['agent-manifest.json', 'proofgraph.network.json', 'links.json', 'agent-mcp.json', 'proof-log.json']);
 
 async function geminiSummary(result) {
   const key = process.env.GEMINI_API_KEY;
@@ -44,11 +45,17 @@ const server = createServer(async (req, res) => {
       return json(200, result);
     } catch (e) { return json(400, { error: String(e.message || e) }); }
   }
-  const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
-  if (!/^[\w.-]+$/.test(file)) { res.writeHead(404); return res.end('not found'); }
+  const file = url.pathname === '/' ? 'index.html' : url.pathname === '/proof' ? 'proof.html' : url.pathname.slice(1);
+  // Serve the full public/ tree (runtime/, .well-known/, bridge/) like production,
+  // with a traversal guard so nothing outside public/ is reachable.
+  const publicDir = join(import.meta.dirname, 'public');
+  const target = normalize(join(publicDir, file));
+  if (!/^[\w./-]+$/.test(file) || (target !== publicDir && !target.startsWith(publicDir + sep))) { res.writeHead(404); return res.end('not found'); }
   try {
-    const data = await readFile(join(import.meta.dirname, 'public', file));
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'text/plain' }); res.end(data);
+    const data = await readFile(target);
+    const headers = { 'content-type': TYPES[extname(file)] || 'text/plain' };
+    if (CORS_FILES.has(file) || file.startsWith('.well-known/')) headers['access-control-allow-origin'] = '*';
+    res.writeHead(200, headers); res.end(data);
   } catch { res.writeHead(404); res.end('not found'); }
 });
 server.listen(PORT, () => console.log(`ProofGraph on http://localhost:${PORT}`));

@@ -1,1 +1,1 @@
-{"name":"proofgraph","version":"1.0.0","type":"module","scripts":{"start":"node server.js","test":"node --test"}}
+{"name": "proofgraph", "version": "1.0.0", "type": "module", "scripts": {"start": "node server.js", "test": "node --test", "proof": "node scripts/running-proof.mjs", "proof:verify": "node scripts/running-proof.mjs --verify"}}
