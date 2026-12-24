@@ -221,6 +221,121 @@
    "batch": "2026-12-23-external-v2",
    "prevHash": "975f4d0c87ceff5c87dfe7ceedcef1b38900b327df2d7d6613c7aabba5bab728",
    "hash": "ec15d625e863d2a36e771dbfb13d2aa85fba68919bb306baa24715aad1063b79"
+  },
+  {
+   "seq": 11,
+   "date": "2026-12-24",
+   "recordedAt": "2026-12-24T10:18:35.346Z",
+   "kind": "preset-canary",
+   "title": "Injection attempt → quarantined",
+   "expected": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNKNOWN": 1,
+    "CONTESTED": 0
+   },
+   "completeness": 44,
+   "auditHash": "fe7a9e2e4a65148e",
+   "source": "src/presets.js scenario injection",
+   "note": "Rotating preset canary (1 of 5). Verdict matches expected.",
+   "reason": "expected-unknown: injection evidence quarantined by design; injection defense, not a parser failure",
+   "batch": "2026-12-24",
+   "prevHash": "ec15d625e863d2a36e771dbfb13d2aa85fba68919bb306baa24715aad1063b79",
+   "hash": "6dc1345b199f8124d04ce48e6baf0ef7f65fd11f15f0ec2d529f9d273ce6d8eb"
+  },
+  {
+   "seq": 12,
+   "date": "2026-12-24",
+   "recordedAt": "2026-12-24T10:18:35.346Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: microsoft/vscode (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "c0f40cf5c8f1f772",
+   "source": "https://github.com/microsoft/vscode",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-24",
+   "prevHash": "6dc1345b199f8124d04ce48e6baf0ef7f65fd11f15f0ec2d529f9d273ce6d8eb",
+   "hash": "eea07d57ff7d1e6913adfd78032140ec996238c815a68571520418153ed5f988"
+  },
+  {
+   "seq": 13,
+   "date": "2026-12-24",
+   "recordedAt": "2026-12-24T10:18:35.346Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: serde (crates) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 87,
+   "auditHash": "2e6bc638ff7f0fc6",
+   "source": "https://crates.io/crates/serde",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-24",
+   "prevHash": "eea07d57ff7d1e6913adfd78032140ec996238c815a68571520418153ed5f988",
+   "hash": "16ece63cdce2a26761416ba5ace06e79aef9299fb36c84193cb5accb4287581b"
+  },
+  {
+   "seq": 14,
+   "date": "2026-12-24",
+   "recordedAt": "2026-12-24T10:18:35.346Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: vercel/next.js (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "7c50a8aba12abd9b",
+   "source": "https://github.com/vercel/next.js",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-24",
+   "prevHash": "16ece63cdce2a26761416ba5ace06e79aef9299fb36c84193cb5accb4287581b",
+   "hash": "b40c42171fc0b56a3d784a5506517e7b6120687ef36924407426f1ae33b53981"
+  },
+  {
+   "seq": 15,
+   "date": "2026-12-24",
+   "recordedAt": "2026-12-24T10:18:35.346Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: lodash (npm) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "1dd3f19112ef2df3",
+   "source": "https://www.npmjs.com/package/lodash",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-24",
+   "prevHash": "b40c42171fc0b56a3d784a5506517e7b6120687ef36924407426f1ae33b53981",
+   "hash": "e21cd4a7aa1848e7b7aab41c05d16bb4fd668704264f7e838e54e4c11547e315"
   }
  ]
 }
