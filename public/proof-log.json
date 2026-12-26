@@ -451,6 +451,121 @@
    "batch": "2026-12-25",
    "prevHash": "6c9bf155000a9dd94bb4d15f70e921a8f67d86a0b769704902601c6b5ac62220",
    "hash": "c1166a6bf091dabeb0efb9d4a27f2e43e8201f7599715b93501bc606747d90d0"
+  },
+  {
+   "seq": 21,
+   "date": "2026-12-26",
+   "recordedAt": "2026-12-26T09:55:04.409Z",
+   "kind": "preset-canary",
+   "title": "DeFi claim → FAIL (fake citation)",
+   "expected": "FAIL",
+   "verdict": "FAIL",
+   "counts": {
+    "PASS": 0,
+    "FAIL": 2,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 75,
+   "auditHash": "f8f067b9b4fd74a1",
+   "source": "src/presets.js scenario defi-fail",
+   "note": "Rotating preset canary (1 of 5). Verdict matches expected.",
+   "reason": "preset-canary: fake citation + fabricated quote must FAIL by design",
+   "batch": "2026-12-26",
+   "prevHash": "c1166a6bf091dabeb0efb9d4a27f2e43e8201f7599715b93501bc606747d90d0",
+   "hash": "55890befdb720585baf01f9f6119011bbcc59d1b787b063cb606ea6fb1a3c88b"
+  },
+  {
+   "seq": 22,
+   "date": "2026-12-26",
+   "recordedAt": "2026-12-26T09:55:04.409Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: microsoft/vscode (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "c0f40cf5c8f1f772",
+   "source": "https://github.com/microsoft/vscode",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-26",
+   "prevHash": "55890befdb720585baf01f9f6119011bbcc59d1b787b063cb606ea6fb1a3c88b",
+   "hash": "1e4d642d72f56d9ac09a87d5b8c729850bcdb8e16dd30a44b3ffbe0ba83f0cc8"
+  },
+  {
+   "seq": 23,
+   "date": "2026-12-26",
+   "recordedAt": "2026-12-26T09:55:04.409Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: serde (crates) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 87,
+   "auditHash": "2e6bc638ff7f0fc6",
+   "source": "https://crates.io/crates/serde",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-26",
+   "prevHash": "1e4d642d72f56d9ac09a87d5b8c729850bcdb8e16dd30a44b3ffbe0ba83f0cc8",
+   "hash": "056e0cf68b596493152649dfe4faacc84614296fd0fe1e55340c3c6631b921aa"
+  },
+  {
+   "seq": 24,
+   "date": "2026-12-26",
+   "recordedAt": "2026-12-26T09:55:04.409Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: vercel/next.js (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "7c50a8aba12abd9b",
+   "source": "https://github.com/vercel/next.js",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-26",
+   "prevHash": "056e0cf68b596493152649dfe4faacc84614296fd0fe1e55340c3c6631b921aa",
+   "hash": "e9011a1e2fd710dd4672702c2dc1a8d1ab27fc20f54bb0d876b6a9aca8bdbea4"
+  },
+  {
+   "seq": 25,
+   "date": "2026-12-26",
+   "recordedAt": "2026-12-26T09:55:04.409Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: lodash (npm) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "1dd3f19112ef2df3",
+   "source": "https://www.npmjs.com/package/lodash",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-26",
+   "prevHash": "e9011a1e2fd710dd4672702c2dc1a8d1ab27fc20f54bb0d876b6a9aca8bdbea4",
+   "hash": "1186d0ceb011af0b27de9541500306f3840cbb7d4b5f31702cc54c702def380d"
   }
  ]
 }
