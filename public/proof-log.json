@@ -796,6 +796,121 @@
    "batch": "2026-12-28",
    "prevHash": "ff02d582e918b88701342c8da2ffa94dfbe7cb36820b61f9b0f1aade61ba1204",
    "hash": "af6a8900203060f29a9f7fd21294b1232008f77a86a2eb98ba7e6c7bcf3a9c41"
+  },
+  {
+   "seq": 36,
+   "date": "2026-12-29",
+   "recordedAt": "2026-12-29T10:56:34.412Z",
+   "kind": "preset-canary",
+   "title": "Supply-chain release → PASS",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 91,
+   "auditHash": "f987db97e414174b",
+   "source": "src/presets.js scenario supply-chain",
+   "note": "Rotating preset canary (1 of 5). Verdict matches expected.",
+   "reason": "preset-canary: regression check, evidence complete by design",
+   "batch": "2026-12-29",
+   "prevHash": "af6a8900203060f29a9f7fd21294b1232008f77a86a2eb98ba7e6c7bcf3a9c41",
+   "hash": "c1eaad35de5e79409fb680851f18a0e8c761d01f0b32470155effd4cf51147b5"
+  },
+  {
+   "seq": 37,
+   "date": "2026-12-29",
+   "recordedAt": "2026-12-29T10:56:34.412Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: react/react (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "UNKNOWN",
+   "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "UNKNOWN": 1,
+    "CONTESTED": 0
+   },
+   "completeness": 0,
+   "auditHash": null,
+   "source": "react/react",
+   "note": "External target unreachable this run; recorded, never silently skipped.",
+   "reason": "transient-fetch-failure: HTTP 403; retry next batch",
+   "batch": "2026-12-29",
+   "prevHash": "c1eaad35de5e79409fb680851f18a0e8c761d01f0b32470155effd4cf51147b5",
+   "hash": "032852b1927f57f3adecc50904c4e3d662f72f01c6e43338b964eeb7367ec07b"
+  },
+  {
+   "seq": 38,
+   "date": "2026-12-29",
+   "recordedAt": "2026-12-29T10:56:34.412Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: express (npm) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "164e52a2c925af90",
+   "source": "https://www.npmjs.com/package/express",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-29",
+   "prevHash": "032852b1927f57f3adecc50904c4e3d662f72f01c6e43338b964eeb7367ec07b",
+   "hash": "1398b930695c83c407d2a0e110ca407173244c9f465ef64bda61748a2a21b717"
+  },
+  {
+   "seq": 39,
+   "date": "2026-12-29",
+   "recordedAt": "2026-12-29T10:56:34.412Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: denoland/deno (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "UNKNOWN",
+   "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "UNKNOWN": 1,
+    "CONTESTED": 0
+   },
+   "completeness": 0,
+   "auditHash": null,
+   "source": "denoland/deno",
+   "note": "External target unreachable this run; recorded, never silently skipped.",
+   "reason": "transient-fetch-failure: HTTP 403; retry next batch",
+   "batch": "2026-12-29",
+   "prevHash": "1398b930695c83c407d2a0e110ca407173244c9f465ef64bda61748a2a21b717",
+   "hash": "88e0139fbc5de8d5da2b97a83742e7229a06c95ac52b420cb0cae7c6e880307e"
+  },
+  {
+   "seq": 40,
+   "date": "2026-12-29",
+   "recordedAt": "2026-12-29T10:56:34.412Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: requests (pypi) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 87,
+   "auditHash": "4f5e5dee2375337f",
+   "source": "https://pypi.org/project/requests/",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-29",
+   "prevHash": "88e0139fbc5de8d5da2b97a83742e7229a06c95ac52b420cb0cae7c6e880307e",
+   "hash": "5b26a3ff832077f35a60879a8fdf2e22b2fe4a90e33a690bf04c4b9c79557cb9"
   }
  ]
 }
