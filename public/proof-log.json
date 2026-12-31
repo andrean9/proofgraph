@@ -1026,6 +1026,121 @@
    "batch": "2026-12-30",
    "prevHash": "5df49357435c27fe4d6bf6784c7cbbf4e68267b0d0f365bb6803e997eda56da6",
    "hash": "33b95fa5953ee58e6fba83c266607592b65bb5811eaec741576aa1a4da86856b"
+  },
+  {
+   "seq": 46,
+   "date": "2026-12-31",
+   "recordedAt": "2026-12-31T10:50:59.058Z",
+   "kind": "preset-canary",
+   "title": "Grey-area SLA → UNKNOWN",
+   "expected": "UNKNOWN",
+   "verdict": "UNKNOWN",
+   "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNKNOWN": 1,
+    "CONTESTED": 0
+   },
+   "completeness": 44,
+   "auditHash": "48bb18487f682482",
+   "source": "src/presets.js scenario grey-sla",
+   "note": "Rotating preset canary (1 of 5). Verdict matches expected.",
+   "reason": "expected-unknown: support-response evidence absent by design; evidence gap, not a parser failure",
+   "batch": "2026-12-31",
+   "prevHash": "33b95fa5953ee58e6fba83c266607592b65bb5811eaec741576aa1a4da86856b",
+   "hash": "f5d9b1e5483c677eb64f69223dfb7c754013885350b75c1321bf94bce40b42c8"
+  },
+  {
+   "seq": 47,
+   "date": "2026-12-31",
+   "recordedAt": "2026-12-31T10:50:59.058Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: react/react (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "be9cca4f0b20e91c",
+   "source": "https://github.com/react/react",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-31",
+   "prevHash": "f5d9b1e5483c677eb64f69223dfb7c754013885350b75c1321bf94bce40b42c8",
+   "hash": "2e73cd191950d92de020c7b7a9381008216cb215e7033f8ee608d8fa069af686"
+  },
+  {
+   "seq": 48,
+   "date": "2026-12-31",
+   "recordedAt": "2026-12-31T10:50:59.058Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: express (npm) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "164e52a2c925af90",
+   "source": "https://www.npmjs.com/package/express",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-31",
+   "prevHash": "2e73cd191950d92de020c7b7a9381008216cb215e7033f8ee608d8fa069af686",
+   "hash": "6fa19e1152eb0e14e1400d3b0f820670b1a4a0ec2aabbb0c0ae4518773970e9b"
+  },
+  {
+   "seq": 49,
+   "date": "2026-12-31",
+   "recordedAt": "2026-12-31T10:50:59.058Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: denoland/deno (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "93ecddbad680904d",
+   "source": "https://github.com/denoland/deno",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-31",
+   "prevHash": "6fa19e1152eb0e14e1400d3b0f820670b1a4a0ec2aabbb0c0ae4518773970e9b",
+   "hash": "8c1110f756d136a966b206f57d81ab8c141339df99a74140baf95ca2ea3410c4"
+  },
+  {
+   "seq": 50,
+   "date": "2026-12-31",
+   "recordedAt": "2026-12-31T10:50:59.058Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: requests (pypi) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 87,
+   "auditHash": "4f5e5dee2375337f",
+   "source": "https://pypi.org/project/requests/",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2026-12-31",
+   "prevHash": "8c1110f756d136a966b206f57d81ab8c141339df99a74140baf95ca2ea3410c4",
+   "hash": "392dd3badf4ef7bda92dd56e2b952f44ef9cb102a5b94f08ad601e9bd332b5a1"
   }
  ]
 }
