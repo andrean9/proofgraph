@@ -1256,6 +1256,121 @@
    "batch": "2027-01-01",
    "prevHash": "ef11bfee9f982bbe2b37bde24e65ab43700f018682741390ac516cc6939054d0",
    "hash": "d80588f62c1ce0b0363d8b20c01885095000f663e87b59e727b39c94e171c3ee"
+  },
+  {
+   "seq": 56,
+   "date": "2027-01-02",
+   "recordedAt": "2027-01-02T10:19:50.398Z",
+   "kind": "preset-canary",
+   "title": "Supply-chain release → PASS",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 91,
+   "auditHash": "f987db97e414174b",
+   "source": "src/presets.js scenario supply-chain",
+   "note": "Rotating preset canary (1 of 5). Verdict matches expected.",
+   "reason": "preset-canary: regression check, evidence complete by design",
+   "batch": "2027-01-02",
+   "prevHash": "d80588f62c1ce0b0363d8b20c01885095000f663e87b59e727b39c94e171c3ee",
+   "hash": "8bbb0d0a5448c1d2da424492b2096361cba93d3d50bea494f7c632d2ac4779e2"
+  },
+  {
+   "seq": 57,
+   "date": "2027-01-02",
+   "recordedAt": "2027-01-02T10:19:50.398Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: react/react (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "be9cca4f0b20e91c",
+   "source": "https://github.com/react/react",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2027-01-02",
+   "prevHash": "8bbb0d0a5448c1d2da424492b2096361cba93d3d50bea494f7c632d2ac4779e2",
+   "hash": "850e594c17f9601f99de1054fc427331b484d16a06c7ed201779a05225616360"
+  },
+  {
+   "seq": 58,
+   "date": "2027-01-02",
+   "recordedAt": "2027-01-02T10:19:50.398Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: express (npm) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "164e52a2c925af90",
+   "source": "https://www.npmjs.com/package/express",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2027-01-02",
+   "prevHash": "850e594c17f9601f99de1054fc427331b484d16a06c7ed201779a05225616360",
+   "hash": "1e5834f3a48c2b4c86ed31e89d0e6d37ad1fb1c600e39d9c6dfe6d93db0f3199"
+  },
+  {
+   "seq": 59,
+   "date": "2027-01-02",
+   "recordedAt": "2027-01-02T10:19:50.398Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: denoland/deno (github) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 100,
+   "auditHash": "93ecddbad680904d",
+   "source": "https://github.com/denoland/deno",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2027-01-02",
+   "prevHash": "1e5834f3a48c2b4c86ed31e89d0e6d37ad1fb1c600e39d9c6dfe6d93db0f3199",
+   "hash": "f8017a97af2c2f7c274f4a0ce88851c6c10304de1ad64e67478464fc4b0189a1"
+  },
+  {
+   "seq": 60,
+   "date": "2027-01-02",
+   "recordedAt": "2027-01-02T10:19:50.398Z",
+   "kind": "external-peer-live",
+   "title": "External peer-live: requests (pypi) fixed-claim audit",
+   "expected": "PASS",
+   "verdict": "PASS",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNKNOWN": 0,
+    "CONTESTED": 0
+   },
+   "completeness": 87,
+   "auditHash": "4f5e5dee2375337f",
+   "source": "https://pypi.org/project/requests/",
+   "note": "Fixed claim audited against live external response; target not controlled by ProofGraph.",
+   "reason": "external-live: live response supports every fixed claim",
+   "batch": "2027-01-02",
+   "prevHash": "f8017a97af2c2f7c274f4a0ce88851c6c10304de1ad64e67478464fc4b0189a1",
+   "hash": "35a3a50d2bdd4d2d1437d64bae85aa8e423d0f53af7e76e2962178b64b22a4c5"
   }
  ]
 }
